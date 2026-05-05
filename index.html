@@ -3,32 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>生活经济学-联机投资沙盘</title>
+    <title>生活经济学｜全班联机投资沙盘</title>
     <style>
         *{margin:0;padding:0;box-sizing:border-box;}
         body{font-family:"微软雅黑",sans-serif;background:#f5f7fa;padding:20px;}
         .wrap{max-width:900px;margin:0 auto;background:#fff;border-radius:12px;padding:25px;box-shadow:0 2px 15px #ddd;}
         h2{text-align:center;color:#222;margin-bottom:20px;}
-        .tip{background:#eef5ff;padding:10px;border-radius:8px;margin-bottom:20px;}
+        .tip{background:#eef5ff;padding:10px;border-radius:8px;margin-bottom:20px;line-height:1.6;}
         .item{margin:12px 0;}
         label{display:inline-block;width:130px;font-weight:500;}
         input{width:110px;padding:8px;border:1px #ccc solid;border-radius:4px;font-size:16px;}
         .total-info{font-size:18px;margin:15px 0;color:#333;}
         .btn{padding:9px 20px;border:none;border-radius:6px;background:#0066cc;color:#fff;font-size:16px;margin:5px;cursor:pointer;}
         .btn-teacher{background:#c0392b;}
+        .btn-reset{background:#27ae60;}
         .res-box{margin-top:20px;padding:15px;background:#f8f9fa;border-radius:8px;}
         .red{color:#e74c3c;}
         .green{color:#27ae60;}
-        table{width:100%;border-collapse:collapse;margin-top:15px;}
-        th,td{border:1px #ddd solid;padding:8px;text-align:center;}
     </style>
 </head>
 <body>
     <div class="wrap">
-        <h2>📊 全班联机投资沙盘｜总本金10万元</h2>
+        <h2>📊 全班统一投资沙盘｜初始本金10万元</h2>
         <div class="tip">
-            规则：5类资产相加=10万<br>
-            风险排序：储蓄＜债券＜基金＜黄金＜股票
+            规则：五类资产相加必须=10万元<br>
+            现实风险排序：储蓄＜债券＜基金＜黄金＜股票
         </div>
 
         <div class="item">
@@ -58,25 +57,25 @@
         </div>
 
         <button class="btn" onclick="checkSum()">核对总额</button>
-        <button class="btn" onclick="saveMyPlan()">提交我的投资方案</button>
-        <button class="btn btn-teacher" onclick="teacherSettle()">老师-统一结算本轮</button>
+        <button class="btn" onclick="saveMyPlan()">提交本轮投资方案</button>
+        <button class="btn btn-teacher" onclick="teacherSettle()">老师｜统一本轮结算</button>
+        <button class="btn btn-reset" onclick="teacherReset()">老师｜一键重置下一轮</button>
 
         <div class="res-box" id="resBox"></div>
     </div>
 
 <script>
-// 统一风险规则（你敲定的：股票风险更大）
+// 贴合现实的收益率区间
 const rule = {
-    cun: { min:0.2, max:0.2 },
-    zhai:{ min:-0.2, max:1.0 },
-    ji:  { min:-3.0, max:2.5 },
-    huang:{ min:-4.5, max:4.5 },
-    gu:  { min:-10.0, max:8.0 }
+    cun: { min:0.15, max:0.25 },
+    zhai:{ min:-0.3, max:1.2 },
+    ji:  { min:-3.5, max:3.0 },
+    huang:{ min:-5.0, max:5.0 },
+    gu:  { min:-12.0, max:9.0 }
 };
 
-// 全局班级数据（本地模拟联机，全班同行情）
-let classData = [];
 let nowRate = {};
+window.myPlan = null;
 
 // 核对总额
 function checkSum(){
@@ -91,7 +90,7 @@ function checkSum(){
         document.getElementById("sumTip").innerText = " ✅ 分配合规";
         document.getElementById("sumTip").style.color="#27ae60";
     }else{
-        document.getElementById("sumTip").innerText = " ❌ 必须等于10万";
+        document.getElementById("sumTip").innerText = " ❌ 必须凑齐10万";
         document.getElementById("sumTip").style.color="#e74c3c";
     }
 }
@@ -105,16 +104,15 @@ function saveMyPlan(){
     let gu = Number(document.getElementById("gu").value)||0;
     let sum = cun+zhai+ji+huang+gu;
     if(sum.toFixed(2) !== "10.00"){
-        alert("金额总和必须等于10万，请调整！");
+        alert("金额总和必须等于10万元，请调整后再提交！");
         return;
     }
-    alert("提交成功！等待老师统一结算行情");
     window.myPlan = {cun,zhai,ji,huang,gu};
+    alert("✅ 提交成功！等待老师公布市场行情～");
 }
 
-// 老师：生成统一全班行情
+// 老师统一结算
 function teacherSettle(){
-    // 全班统一随机收益率
     nowRate = {
         cun:rule.cun.max,
         zhai:Math.random()*(rule.zhai.max-rule.zhai.min)+rule.zhai.min,
@@ -123,13 +121,13 @@ function teacherSettle(){
         gu:Math.random()*(rule.gu.max-rule.gu.min)+rule.gu.min
     };
 
-    // 计算个人结果
     let p = window.myPlan;
     if(!p){
-        document.getElementById("resBox").innerHTML = "<p>请先提交你的投资方案！</p >";
+        document.getElementById("resBox").innerHTML = "<p>⚠️ 请先提交你的投资方案！</p >";
         return;
     }
-       let p1 = p.cun * 10000 * nowRate.cun / 100;
+
+    let p1 = p.cun * 10000 * nowRate.cun / 100;
     let p2 = p.zhai * 10000 * nowRate.zhai / 100;
     let p3 = p.ji * 10000 * nowRate.ji / 100;
     let p4 = p.huang * 10000 * nowRate.huang / 100;
@@ -138,17 +136,32 @@ function teacherSettle(){
     let asset = 100000 + total;
 
     let html = `
-    <h3>📢 全班统一本轮行情</h3>
-    <p>储蓄：${nowRate.cun}%</p >
-    <p>债券：${nowRate.zhai.toFixed(2)}%</p >
-    <p>基金：${nowRate.ji.toFixed(2)}%</p >
-    <p>黄金：${nowRate.huang.toFixed(2)}%</p >
-    <p>股票：${nowRate.gu.toFixed(2)}%</p >
-    <hr>
-    <p>本轮总盈亏：<span class="${total>=0?'green':'red'}">${total.toFixed(0)} 元</span></p >
-    <p>你的总资产：<b>${asset.toFixed(0)} 元</b></p >
+    <h3>📢 全班统一｜本轮市场行情</h3>
+    <p>💵 储蓄收益率：${nowRate.cun}%</p >
+    <p>📄 债券收益率：${nowRate.zhai.toFixed(2)}%</p >
+    <p>📈 基金收益率：${nowRate.ji.toFixed(2)}%</p >
+    <p>🥇 黄金收益率：${nowRate.huang.toFixed(2)}%</p >
+    <p>🏦 股票收益率：${nowRate.gu.toFixed(2)}%</p >
+    <hr style="margin:10px 0;">
+    <p>本轮盈亏：<span class="${total>=0?'green':'red'}">${total.toFixed(0)} 元</span></p >
+    <p>当前总资产：<b>${asset.toFixed(0)} 元</b></p >
     `;
     document.getElementById("resBox").innerHTML = html;
+}
+
+// 老师一键重置 下一轮
+function teacherReset(){
+    // 清空所有输入框
+    document.getElementById("cun").value = "";
+    document.getElementById("zhai").value = "";
+    document.getElementById("ji").value = "";
+    document.getElementById("huang").value = "";
+    document.getElementById("gu").value = "";
+    // 清空数据与结果
+    window.myPlan = null;
+    document.getElementById("sumNum").innerText = "0.00";
+    document.getElementById("sumTip").innerText = "";
+    document.getElementById("resBox").innerHTML = "<p style="color:#27ae60;">✅ 已重置，可以开始新一轮投资！</p >";
 }
 </script>
 </body>
