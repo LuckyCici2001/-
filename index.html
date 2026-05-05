@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>生活经济学｜全班联机投资沙盘</title>
+    <title>生活经济学｜全班年级投资沙盘</title>
     <style>
         *{margin:0;padding:0;box-sizing:border-box;}
         body{font-family:"微软雅黑",sans-serif;background:#f5f7fa;padding:20px;}
@@ -78,91 +78,4 @@ let nowRate = {};
 window.myPlan = null;
 
 // 核对总额
-function checkSum(){
-    let cun = Number(document.getElementById("cun").value)||0;
-    let zhai = Number(document.getElementById("zhai").value)||0;
-    let ji = Number(document.getElementById("ji").value)||0;
-    let huang = Number(document.getElementById("huang").value)||0;
-    let gu = Number(document.getElementById("gu").value)||0;
-    let sum = cun+zhai+ji+huang+gu;
-    document.getElementById("sumNum").innerText = sum.toFixed(2);
-    if(sum.toFixed(2) === "10.00"){
-        document.getElementById("sumTip").innerText = " ✅ 分配合规";
-        document.getElementById("sumTip").style.color="#27ae60";
-    }else{
-        document.getElementById("sumTip").innerText = " ❌ 必须凑齐10万";
-        document.getElementById("sumTip").style.color="#e74c3c";
-    }
-}
-
-// 学生提交方案
-function saveMyPlan(){
-    let cun = Number(document.getElementById("cun").value)||0;
-    let zhai = Number(document.getElementById("zhai").value)||0;
-    let ji = Number(document.getElementById("ji").value)||0;
-    let huang = Number(document.getElementById("huang").value)||0;
-    let gu = Number(document.getElementById("gu").value)||0;
-    let sum = cun+zhai+ji+huang+gu;
-    if(sum.toFixed(2) !== "10.00"){
-        alert("金额总和必须等于10万元，请调整后再提交！");
-        return;
-    }
-    window.myPlan = {cun,zhai,ji,huang,gu};
-    alert("✅ 提交成功！等待老师公布市场行情～");
-}
-
-// 老师统一结算
-function teacherSettle(){
-    nowRate = {
-        cun:rule.cun.max,
-        zhai:Math.random()*(rule.zhai.max-rule.zhai.min)+rule.zhai.min,
-        ji:Math.random()*(rule.ji.max-rule.ji.min)+rule.ji.min,
-        huang:Math.random()*(rule.huang.max-rule.huang.min)+rule.huang.min,
-        gu:Math.random()*(rule.gu.max-rule.gu.min)+rule.gu.min
-    };
-
-    let p = window.myPlan;
-    if(!p){
-        document.getElementById("resBox").innerHTML = "<p>⚠️ 请先提交你的投资方案！</p >";
-        return;
-    }
-
-    let p1 = p.cun * 10000 * nowRate.cun / 100;
-    let p2 = p.zhai * 10000 * nowRate.zhai / 100;
-    let p3 = p.ji * 10000 * nowRate.ji / 100;
-    let p4 = p.huang * 10000 * nowRate.huang / 100;
-    let p5 = p.gu * 10000 * nowRate.gu / 100;
-    let total = p1+p2+p3+p4+p5;
-    let asset = 100000 + total;
-
-    let html = `
-    <h3>📢 全班统一｜本轮市场行情</h3>
-    <p>💵 储蓄收益率：${nowRate.cun}%</p >
-    <p>📄 债券收益率：${nowRate.zhai.toFixed(2)}%</p >
-    <p>📈 基金收益率：${nowRate.ji.toFixed(2)}%</p >
-    <p>🥇 黄金收益率：${nowRate.huang.toFixed(2)}%</p >
-    <p>🏦 股票收益率：${nowRate.gu.toFixed(2)}%</p >
-    <hr style="margin:10px 0;">
-    <p>本轮盈亏：<span class="${total>=0?'green':'red'}">${total.toFixed(0)} 元</span></p >
-    <p>当前总资产：<b>${asset.toFixed(0)} 元</b></p >
-    `;
-    document.getElementById("resBox").innerHTML = html;
-}
-
-// 老师一键重置 下一轮
-function teacherReset(){
-    // 清空所有输入框
-    document.getElementById("cun").value = "";
-    document.getElementById("zhai").value = "";
-    document.getElementById("ji").value = "";
-    document.getElementById("huang").value = "";
-    document.getElementById("gu").value = "";
-    // 清空数据与结果
-    window.myPlan = null;
-    document.getElementById("sumNum").innerText = "0.00";
-    document.getElementById("sumTip").innerText = "";
-    document.getElementById("resBox").innerHTML = "<p style="color:#27ae60;">✅ 已重置，可以开始新一轮投资！</p >";
-}
-</script>
-</body>
-</html>
+functio
